@@ -1,69 +1,147 @@
-import Image from "next/image";
+import CopyEmailButton from "./components/CopyEmailButton";
+
+// Update these three placeholders to add your exact contact URLs.
+const EMAIL_ADDRESS = "rasheedstudies21@gmail.com";
+const GITHUB_URL = "https://github.com/nja-rasheed";
+const FIVERR_URL = "https://www.fiverr.com/s/AGYRXPX";
+
+const projects = [
+  {
+    title: "AniSaver",
+    description:
+      "A personal web application built and recently revisited to refine functionality, UI structure, and practical usability.",
+    links: [{ label: "Live Project", href: "https://anisaver-sepia.vercel.app/" }],
+    tags: ["Web Development", "Frontend"],
+  },
+];
+
+const skillGroups = [
+  { title: "Languages", items: ["Python", "Java", "JavaScript"] },
+  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js"] },
+  { title: "Backend & Databases", items: ["Next.js Backend", "FastAPI", "Supabase"] },
+  { title: "AI & Automation", items: ["Gemini API", "Groq API", "Playwright"] },
+  { title: "Tools & Deployment", items: ["Git", "GitHub", "VS Code", "Vercel"] },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <section className="narrative hero" aria-labelledby="hero-title">
+        <p className="eyebrow">2nd Year B.Tech ECE Student • IIIT Tiruchirappalli</p>
+        <h1 id="hero-title">Abdul Rasheed</h1>
+        <p className="positioning">
+          Self-taught software developer building practical web applications,
+          automation tools, and AI integrations.
+        </p>
+        <p className="intro">
+          I focus on solving real-world problems through code and understanding how systems work from first principles.
+          Currently exploring full-stack development, browser automation, and embedded systems.
+        </p>
+        <div className="cta-row">
+          <a className="button button-primary" href="#projects">View Projects</a>
+          <a className="button button-secondary" href="#contact">Get in Touch</a>
+        </div>
+      </section>
+
+      <section className="narrative section" id="projects" aria-labelledby="projects-title">
+        <div className="section-heading">
+          <p className="section-label">01 / Work</p>
+          <h2 id="projects-title">Featured Projects</h2>
+        </div>
+
+        <div className="project-grid">
+          {projects.map((project) => (
+            <article className="project-card" key={project.title}>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="tag-list" aria-label="Technologies">
+                {project.tags.map((tag) => (
+                  <span className="tag" key={tag}>{tag}</span>
+                ))}
+              </div>
+              <div className="project-links">
+                {project.links.map((link) => (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    key={link.label}
+                  >
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+
+          {/* Duplicate this project-card block to add 1–2 more projects and GitHub repository links later. */}
+        </div>
+      </section>
+
+      <section className="narrative section" id="skills" aria-labelledby="skills-title">
+        <div className="section-heading">
+          <p className="section-label">02 / Toolkit</p>
+          <h2 id="skills-title">Technical Skills</h2>
+        </div>
+        <div className="skills-grid">
+          {skillGroups.map((group) => (
+            <div className="skill-group" key={group.title}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="narrative section" id="about" aria-labelledby="about-title">
+        <div className="section-heading">
+          <p className="section-label">03 / About</p>
+          <h2 id="about-title">Engineering Approach</h2>
+        </div>
+        <div className="about-copy">
+          <p>
+            I am a 2nd-year B.Tech Electronics and Communication Engineering (ECE) student at the Indian Institute of Information Technology, Tiruchirappalli (IIIT Trichy), and a self-taught developer who started exploring programming early across Python, Java, web development, and AI fundamentals.
+          </p>
+          <p>
+            I approach engineering by prioritizing practical problem-solving, learning underlying concepts rather than relying blindly on generated code, and steadily bridging software development with embedded systems and hardware engineering.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="narrative section contact-section" id="contact" aria-labelledby="contact-title">
+        <div className="contact-card">
+          <p className="section-label">04 / Contact</p>
+          <h2 id="contact-title">Let&apos;s build something useful.</h2>
+          <p>
+            Open to collaboration, freelance inquiries, and software development opportunities.
+          </p>
+          <div className="contact-actions">
+            <div className="email-card">
+              <a className="email-link" href={`mailto:${EMAIL_ADDRESS}`}>
+                <span>Email</span>
+                <strong>{EMAIL_ADDRESS}</strong>
+              </a>
+              <CopyEmailButton email={EMAIL_ADDRESS} />
+            </div>
+            <a className="contact-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
+              <span>GitHub</span>
+              <strong>View profile ↗</strong>
+            </a>
+            <a className="contact-link" href={FIVERR_URL} target="_blank" rel="noreferrer">
+              <span>Fiverr</span>
+              <strong>View profile ↗</strong>
+            </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="narrative footer">
+        <p>© 2026 Abdul Rasheed</p>
+      </footer>
+    </main>
   );
 }
