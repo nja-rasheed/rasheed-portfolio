@@ -10,7 +10,7 @@ const projects = [
     title: "AniSaver",
     description:
       "A personal web application built and recently revisited to refine functionality, UI structure, and practical usability.",
-    links: [{ label: "Live Project", href: "https://anisaver-sepia.vercel.app/" }],
+    links: [{ label: "Live Project", href: "https://anisaver-sepia.vercel.app/" }, { label: "Github Repository", href: "https://github.com/nja-rasheed/anisaver" }],
     tags: ["Web Development", "Frontend"],
   },
   {
@@ -21,7 +21,7 @@ const projects = [
       {
         label: "Live Project",
         href: "https://expenser-delta.vercel.app/",
-      },
+      }, { label: "Github Repository", href: "https://github.com/nja-rasheed/expenser" }
     ],
     tags: ["Web Development", "Frontend", "Database Integration", "MongoDB Integration"],
   },
@@ -33,7 +33,7 @@ const projects = [
       {
         label: "Live Project",
         href: "https://disciplineos.vercel.app/",
-      },
+      }, { label: "Github Repository", href: "https://github.com/nja-rasheed/disciplineos" }
     ],
     tags: [
       "Web Development",
