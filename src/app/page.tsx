@@ -13,6 +13,38 @@ const projects = [
     links: [{ label: "Live Project", href: "https://anisaver-sepia.vercel.app/" }],
     tags: ["Web Development", "Frontend"],
   },
+  {
+    title: "Expenser",
+    description:
+      "A work-in-progress expense tracking web application that allows users to record, categorize, and monitor expenses. Currently uses a shared database rather than individual user accounts and does not yet include authentication. Built as a practical project to explore frontend development and database integration.",
+    links: [
+      {
+        label: "Live Project",
+        href: "https://expenser-delta.vercel.app/",
+      },
+    ],
+    tags: ["Web Development", "Frontend", "Database Integration", "MongoDB Integration"],
+  },
+  {
+    title: "DisciplineOS",
+    description:
+      "An all-in-one personal productivity web application where users can track daily habits, organize goals and sub-tasks, write journal entries, and record time by category. Includes a dashboard with progress visualizations and AI-powered journal feedback and goal-planning suggestions.",
+    links: [
+      {
+        label: "Live Project",
+        href: "https://disciplineos.vercel.app/",
+      },
+    ],
+    tags: [
+      "Web Development",
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Authentication",
+      "Productivity",
+      "AI Integration",
+    ],
+  },
 ];
 
 const skillGroups = [
